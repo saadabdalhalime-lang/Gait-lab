@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Gait Lab Quest</title>
+<meta name="claude:search" content="A team board quiz game about instrumentation for gait analysis. Players create teams, set a game duration, answer questions and move along a board to win points.">
+<style>:root{color-scheme:light;--b:#f4f6fb;--c:#fff;--t:#172033;--a:#3949ab;--g:#2e7d32;--r:#c62828}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--b:#10131c;--c:#1b2030;--t:#eef1f8;--a:#7986cb}}:root[data-theme=dark]{color-scheme:dark;--b:#10131c;--c:#1b2030;--t:#eef1f8;--a:#7986cb}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:border-box}body{margin:0;background:var(--b);color:var(--t);font:16px system-ui,sans-serif}main{max-width:560px;margin:auto;padding:16px}.c{background:var(--c);border-radius:14px;padding:14px;margin:10px 0}button,input,select{font:inherit;padding:11px;border-radius:10px;border:1px solid var(--a);background:var(--c);color:var(--t)}button{cursor:pointer}.p{background:var(--a);color:#fff}.o{display:block;width:100%;margin:6px 0;text-align:left}#board{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.s{background:var(--c);border:1px solid var(--a);border-radius:8px;min-height:44px;font-size:12px;padding:3px;text-align:center}h1{margin:4px 0}:root,:root[data-theme],:root:not([data-theme=light]){color-scheme:light;--b:#fff;--c:#fff;--t:#1d2142;--a:#6c4cf1}body{background:radial-gradient(circle at 0 0,#efe9ff,transparent 45%),radial-gradient(circle at 100% 30%,#dcfaf4,transparent 45%),#fff;min-height:100vh}header{text-align:center}header p{margin:4px;color:#666b8a}h1{font-size:34px;background:linear-gradient(90deg,#6c4cf1,#ff5c8a,#ff9f1c);-webkit-background-clip:text;background-clip:text;color:transparent}.walk{font-size:30px;letter-spacing:14px}.c{border:2px solid #eeeafd;border-radius:22px;box-shadow:0 10px 24px #6c4cf11a}button,input,select{border:2px solid #e4defc;border-radius:16px;max-width:100%}input{width:100%;margin:5px 0}button{font-weight:600;transition:transform .1s}button:active{transform:scale(.96)}button:disabled{color:var(--t);opacity:.75}.o{box-shadow:0 4px 0 #e4defc}.p{background:linear-gradient(90deg,#6c4cf1,#ff5c8a);border:0;color:#fff}.s{border:0;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#efe9ff;font-weight:700}.s:nth-child(4n+2){background:#ffe4ec}.s:nth-child(4n+3){background:#fff0d6}.s:nth-child(4n){background:#dcfaf4}#board{gap:8px;margin:14px 0}#tm{font-size:28px;font-weight:800;text-align:center;color:#6c4cf1}.o.big{text-align:center;font-size:19px;padding:20px;margin:12px 0}h3{text-align:center}</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCoaxZ_Nkt0wI3jiRcEFnvr6cLbJ6Dffm4",
+  authDomain: "wep1-21628.firebaseapp.com",
+  projectId: "wep1-21628",
+  storageBucket: "wep1-21628.firebasestorage.app",
+  messagingSenderId: "82195519304",
+  appId: "1:82195519304:web:83bfc0b4a6a0b3fd09c57d",
+  measurementId: "G-NX0QGT4MFE"
+};
+let fbdb = null;
+try {
+  if (firebaseConfig && firebaseConfig.apiKey) {
+    firebase.initializeApp(firebaseConfig);
+    fbdb = firebase.firestore();
+  }
+} catch (err) {
+  console.error('Firebase init error:', err);
+}
+</script>
+</head><body><main>
+<header><div class="walk">🦶👣🦿</div><h1>Gait Lab Quest</h1><p>Biomechanics II · Instrumentation for gait analysis · Group Bio 26</p></header><div id="v"></div></main><script>
+const Q=`The gold standard for objective assessment of walking is|3D Gait Analysis|Stopwatch timing|Pedometer|2D video
+A typical 3DGA collects kinematics, kinetics and|EMG|ECG|EEG|X-ray
+In 3DGA, kinematics refers to|Joint movement|Joint forces|Muscle activation|Plantar pressure
+In 3DGA, kinetics refers to|Joint forces|Joint movement|Muscle activation|Step count
+In 3DGA, EMG records|Muscle activation|Joint angles|Walking speed|Ground contact time
+Who processes the data after a 3DGA?|Medical engineer|Orthotist|Nurse|Patient
+Who synthesises the 3DGA findings into a report?|Specially trained physiotherapist|Medical engineer|Orthotist|Radiologist
+A 3DGA is complemented by|A comprehensive physical examination|An MRI scan|A blood test|A nerve biopsy
+Treatment recommendations are NOT listed as being based on|Genetic testing|Patient history|Physical examination|Gait analysis results
+A stopwatch and measured distance measure|Speed|Joint ROM|Muscle activity|Joint torque
+A disadvantage of the stopwatch method is that it|Cannot give a complete temporospatial profile|Is not portable|Is hard to use|Needs cables
+The SWIFT Speedlight system turns a timer on and off using|Two light beams|Footswitches|LED markers|Strain gauges
+With light-beam timing, an observer is still needed to|Count the steps|Hold the camera|Read the EMG|Place markers
+A pedometer is attached to the|Belt|Forehead|Wrist joint axis|Toe
+A pedometer is mainly useful for|Activity monitoring over long periods|Measuring joint angles|Measuring joint moments|3D motion tracking
+A disadvantage of pedometers is that they|Over- and under-estimate steps|Need infrared cameras|Need EMG|Are not portable
+FitSense FS-1 uses|Accelerometer and gyrosensors|Retroreflective markers|Force plates|Potentiometers
+In the FitSense system, the pod is attached to the|Shoe|Belt|Knee|Pelvis
+FitSense devices are mainly aimed at|Runners|Amputees only|Infants|Swimmers
+Stride Analyzer uses|Footswitches|Cameras|Electrogoniometers|Light beams
+Footswitches are placed on the|Toe and heel|Knee and hip|Pelvis and trunk|Wrist and elbow
+A footswitch makes electrical contact when|That part of the foot is loaded|The knee flexes|Light hits it|The muscle contracts
+Which is an instrumented walkway?|GAITRite|Zebris|FasTrak|Selspot
+An advantage of instrumented walkways is|No trailing wires|They measure EMG|They measure joint moments|They need LED markers
+The GaitMat II uses an array of|38 rows × 256 switches|48 rows × 288 sensors|10 rows × 10 switches|100 rows × 100 sensors
+GAITRite uses a|Pressure-sensing array|Camera system|Magnetic field|Strain-gauge strip
+The GAITRite array has|48 rows of 288 sensors|38 rows of 256 sensors|24 rows of 100 sensors|12 rows of 18 sensors
+The most common walkway mat length is|4 m|1 m|10 m|20 m
+An electrogoniometer measures|Joint range of motion|Ground reaction force|Walking speed|Plantar pressure
+Electrogoniometers are sometimes called|Elgons|Elmyos|Gyros|Pods
+An electrogoniometer is fixed by cuffs around|Soft tissues|Bones|Shoes|Walkways
+The output of an electrogoniometer comes from a|Potentiometer|Camera|Pedometer|LED
+For true joint motion, some electrogoniometers need their axis aligned with|The anatomical joint axis|The line of gravity|The camera lens|The floor
+Flexible electrogoniometers made by Biometrics Ltd use|Strain gauges|Infrared cameras|Footswitches|Ultrasound
+The metal strip in a flexible electrogoniometer is about|12–18 mm|1–2 m|40–50 cm|1–2 mm
+A disadvantage of flexible electrogoniometers is that they|Require cabling|Need exact axis alignment|Come in one size|Are very expensive
+Flexible electrogoniometers cannot measure|Absolute motion of a body segment|Any joint motion|Knee ROM|Elbow ROM
+2D video recording uses at least|Two cameras|Six cameras|Ten cameras|No cameras
+In 2D video, the subject is usually viewed from|The side and front/back|Below only|Above only|Behind only
+A limitation of 2D video is that|3D calculations are not possible|Replay is impossible|Only one view is possible|It needs LED markers
+Which is a normal video frame rate in gait recording?|50 Hz|5 Hz|1 Hz|5000 Hz
+A simple way to make anatomical landmarks more visible is|Marking the skin with an eyebrow pencil|Using EMG gel|Using a potentiometer|Using a footswitch
+Vicon is an example of which type of system?|Optical|Electromagnetic|Ultrasonic|Inertial
+FasTrak is an example of which type of system?|Electromagnetic|Optical|Ultrasonic|Inertial
+Zebris is an example of which type of system?|Ultrasonic|Optical|Inertial|Electromagnetic
+An xSense IMU is an example of which type of system?|Inertial|Optical|Ultrasonic|Electromagnetic
+IMU stands for|Inertial measurement unit|Internal motion unit|Infrared marker unit|Integrated muscle unit
+Which is a 3D motion capture system?|Qualisys|Stopwatch|Pedometer|Stride Analyzer
+A disadvantage of 3D motion capture is that it is|Expensive|Unable to give kinematics|Only a step counter|Unable to use markers
+Passive markers are generally made of|Retroreflective material|Copper wire|Light-emitting diodes|Strain gauges
+Cluster markers define each segment plane using|Three markers|One marker|Two cameras|Ten markers
+Active markers are|Light-emitting diodes|Reflective tape|Footswitches|Pressure sensors
+Unlike passive markers, active markers need|A power source|A walkway|A strain gauge|A stopwatch
+Active-marker systems use which radiation?|Infrared|Ultraviolet|X-ray|Gamma
+An advantage of markers with their own frequencies is|They are not misidentified|No camera is needed|No power is needed|They are free
+GaitON bases its gait protocol on|RLA terminology|Borg scale|Ashworth scale|Berg scale
+GaitON assesses the motion of the|Pelvis, hip, knee and foot|Shoulder and elbow|Neck only|Wrist and hand
+3DGA is the gold standard for objective walking assessment.|T
+The 3DGA physical examination is completed by an experienced physiotherapist.|T
+The multidisciplinary team includes an orthotist.|T
+A stopwatch gives a complete temporospatial profile.|F
+Pedometers are very accurate for counting steps.|F
+Instrumented walkways can measure step length and stride length.|T
+The GaitMat II detects heel contact and toe off.|T
+Electrogoniometers are attached directly to the bones.|F
+Flexible strain-gauge goniometers need no alignment with the joint axis.|T
+2D video allows full 3D calculations.|F
+Slow-motion playback helps detect quick or subtle movements.|T
+Passive markers need their own power source and control unit.|F
+Active markers can be automatically detected by their frequency.|T
+3D motion capture is cheap and widely available.|F
+Video recordings can help teach visual gait analysis.|T
+Footswitches can record the duration of the stance phase.|T`.split('\n').map(l=>{const p=l.split('|');return p.length<3?[p[0],p[1]=='T'?'True':'False',p[1]=='T'?'False':'True']:p});
+const v=document.getElementById('v'),N=18,col=['🔴','🔵','🟢','🟡'];let S,M=[],A={},db,code=null,me=null,my='',host=false,subs=[],msg='';
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const copy=x=>JSON.parse(JSON.stringify(x));
+function el(t,x,c,f){const e=document.createElement(t);e.textContent=x;if(c)e.className=c;if(f)e.onclick=f;return e}
+function input(ph){const i=el('input','');i.placeholder=ph;i.maxLength=18;return i}
+const teams=()=>[...new Set([...M].sort((a,b)=>a.ts-b.ts).map(m=>m.team))].slice(0,4);
+const same=n=>teams().find(t=>t.toLowerCase()==n.toLowerCase())||n;
+const fresh=()=>({num:10,mins:10,end:0,cur:0,list:[],opts:[],show:false,over:false});
+async function save(){if(code){try{await db.doc('games/'+code).set(S);msg=''}catch(e){msg='Could not save. Check your connection or Firebase rules.'}}render()}
+function reset(){subs.forEach(f=>f());subs=[];S=null;M=[];A={};code=me=null;host=false;msg=''}
+function page(title,back){v.innerHTML='';const c=el('div','','c');c.append(el('h3',title));v.append(c);if(back)v.append(el('button','← Back','',back));return c}
+const big=(c,t,f)=>c.append(el('button',t,'o big',f));
+function home(){reset();const c=page('How do you want to play?');big(c,'📱 Same device',local);big(c,'🌐 Online',online)}
+function local(){reset();const c=page('Same device: who is playing?',home);big(c,'🧍 Solo',solo);big(c,'👥 Teams (2–4)',()=>{S=fresh();render()})}
+function solo(){const c=page('🧍 Solo game',local),n=input('Your name');c.append(n);big(c,'Continue',()=>{S=fresh();S.solo=true;M=[{team:n.value.trim()||'Player',ts:0}];render()})}
+function online(){reset();const c=page('Online game',home);big(c,'➕ Create a room',()=>room(true));big(c,'🔑 Join a room',()=>room(false))}
+function room(create){const c=page(create?'➕ Create a room':'🔑 Join a room',online),team=input('Team name'),nm=input('Your name'),cd=input('4-digit room code'),info=el('p','');cd.maxLength=4;cd.inputMode='numeric';c.append(team,nm);if(!create)c.append(cd);big(c,create?'Create':'Join',()=>enter(create?String(1000+Math.random()*9000|0):cd.value.trim(),team.value,nm.value,create,info));c.append(el('p','Teammates join with the same team name and room code.'),info)}
+async function enter(c,team,name,create,info){team=team.trim();if(!team){info.textContent='Enter a team name.';return}if(!/^\d{4}$/.test(c)){info.textContent='Enter the 4-digit room code.';return}
+info.textContent='Connecting…';try{db=db||fbdb;if(!db){info.textContent='Online play is not configured yet. Add your Firebase config first.';return}
+const ref=db.doc('games/'+c),g=await ref.get();if(create){if(g.exists){info.textContent='Code taken, try again.';return}await ref.set(fresh())}else if(!g.exists){info.textContent='Room not found.';return}
+const got=await db.collection('games/'+c+'/members').get();M=got.docs.map(d=>copy(d.data()));S=create?fresh():copy(g.data());const t=same(team);
+if(!teams().includes(t)&&(S.end||teams().length>3)){info.textContent='No new teams can join this room.';M=[];return}
+const m={team:t,name:name.trim()||'Player',ts:Date.now()};await db.doc('games/'+c+'/members/m'+m.ts+(Math.random()*1000|0)).set(m);M.push(m);code=c;my=t;host=create;
+subs=[ref.onSnapshot(x=>{if(x.exists){S=copy(x.data());render()}}),db.collection('games/'+c+'/members').onSnapshot(x=>{M=x.docs.map(d=>copy(d.data()));render()}),db.collection('games/'+c+'/answers').onSnapshot(x=>{x.docs.forEach(d=>{const r=d.data();A[r.k+'_'+r.t]=r.c});render()})];render()}catch(e){info.textContent='Could not connect. Check your Firebase config and Firestore rules.'}}
+function start(){if(teams().length<(S.solo?1:2)){msg='At least 2 teams are needed.';return render()}msg='';A={};S.list=mix(Q.map((_,i)=>i)).slice(0,S.num);S.opts=S.list.map(i=>Q[i].length==3?(Q[i][1]=='True'?'12':'21'):mix([1,2,3,4]).join(''));S.cur=0;S.show=false;S.end=1;S.qend=Date.now()+60000;save()}
+const shown=()=>S.show||teams().every((_,t)=>A[S.cur+'_'+t]!==undefined);
+const score=t=>S.list.reduce((n,_,k)=>n+((k<S.cur||(k==S.cur&&(S.over||shown())))&&A[k+'_'+t]==1?10:0),0);
+async function answer(t,i){const k=S.cur;if(A[k+'_'+t]!==undefined||(code&&Date.now()>S.qend))return;A[k+'_'+t]=i;if(!code)S.qend=Date.now()+60000;if(code){try{await db.doc('games/'+code+'/answers/q'+k+'_'+t).set({k,t,c:i})}catch(e){delete A[k+'_'+t];msg='Answer not saved. Try again.'}}render()}
+function pick(h,label,list,key){const s=el('select','');list.forEach(x=>{const o=el('option',x+label);o.value=x;s.append(o)});s.value=S[key];s.onchange=()=>{S[key]=+s.value};h.append(s)}
+function render(){if(!S)return;if(v.contains(document.activeElement)&&document.activeElement.tagName=='SELECT')return;v.innerHTML='';const h=el('div','','c'),T=teams();v.append(h);if(msg)h.append(el('p',msg));
+if(code)h.append(el('b','Room '+code+' · '+my));
+if(!S.end){T.forEach((t,i)=>h.append(el('div',col[i]+' '+t+(code?' ('+M.filter(m=>m.team==t).map(m=>m.name).join(', ')+')':''))));
+if(!code&&!S.solo){const n=input('Team name');h.append(n,el('button','Create team','o',()=>{const x=n.value.trim()||'Team '+(T.length+1);if(T.length<4&&!T.includes(same(x))){M.push({team:x,ts:M.length});render()}}))}
+if(!code||host){pick(h,' questions',[10,20,25],'num');h.append(el('p','⏱ 1 minute per question'));h.append(el('button','Start game','o p',start))}else h.append(el('p','Waiting for the host to start…'));h.append(el('button','Back','o',home));return}
+if(S.over)return result(h,T);
+const tm=el('div','');tm.id='tm';h.append(tm,el('div','Question '+(S.cur+1)+' of '+S.list.length));T.forEach((t,i)=>h.append(el('div',col[i]+' '+t+': '+score(i)+' pts'+(A[S.cur+'_'+i]!==undefined?' ✔':''))));
+const bd=el('div','');bd.id='board';for(let k=1;k<=N;k++)bd.append(el('div',(k==N?'🏁':k)+' '+T.map((_,i)=>Math.round(score(i)/10/S.list.length*N)==k?col[i]:'').join(''),'s'));v.append(bd);
+const q=Q[S.list[S.cur]],rev=shown(),t=code?T.indexOf(my):T.findIndex((_,i)=>A[S.cur+'_'+i]===undefined),c=el('div','','c');v.append(c);
+if(!code&&!rev&&!S.solo)c.append(el('b','Pass the phone to '+col[t]+' '+T[t]));c.append(el('h3',q[0]));const done=A[S.cur+'_'+t]!==undefined;
+[...S.opts[S.cur]].forEach(i=>{const b=el('button',(rev&&i==1?'✅ ':'')+q[i],'o',()=>answer(t,+i));b.disabled=rev||done;if(code&&A[S.cur+'_'+t]==i)b.style.borderColor='var(--a)';c.append(b)});
+if(rev){T.forEach((n,i)=>c.append(el('div',col[i]+' '+n+': '+(A[S.cur+'_'+i]==1?'+10':'✘'))))}else if(code&&done)c.append(el('p','Answer locked. Waiting for the other teams…'));
+if(rev?(!code||host||done):(code&&done))c.append(el('button',rev?'Next':'Skip ⏭','p',()=>{if(S.cur+1>=S.list.length)S.over=true;else{S.cur++;S.show=false;S.qend=Date.now()+60000}save()}));clock()}
+function result(h,T){const r=T.map((n,i)=>[n,score(i),i]).sort((a,b)=>b[1]-a[1]);h.append(el('h2',S.solo?'🎉 Your score: '+r[0][1]+' / '+S.list.length*10:r[1]&&r[0][1]==r[1][1]?'🤝 Draw!':'🏆 '+r[0][0]+' wins!'));r.forEach(x=>h.append(el('p',col[x[2]]+' '+x[0]+': '+x[1]+' pts')));h.append(el('button','Play again','o p',home))}
+function clock(){const e=document.getElementById('tm');if(!S||!S.end||S.over||!e)return;if(shown()){e.textContent='';return}const l=Math.max(0,Math.ceil((S.qend-Date.now())/1000));e.textContent='⏱ '+l+' s';if(l)return;if(!code){const t=teams().findIndex((_,i)=>A[S.cur+'_'+i]===undefined);A[S.cur+'_'+t]=0;S.qend=Date.now()+60000;render()}else if(host){S.show=true;save()}}
+setInterval(clock,500);home();
+</script></body></html>
